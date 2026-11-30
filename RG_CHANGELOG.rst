@@ -9,6 +9,10 @@ and this project adheres to customized Semantic Versioning e.g.: `verawood-rg.1`
 [Unreleased]
 ************
 
+Fixed:
+======
+* Course tabs that do not fit the row collapse into the "More..." menu again on narrow screens (VERA-98)
+
 [release/verawood-rg.1] - 2026-12-08
 ************************************
 
