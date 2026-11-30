@@ -12,6 +12,7 @@ and this project adheres to customized Semantic Versioning e.g.: `verawood-rg.1`
 Fixed:
 ======
 * Courseware no longer renders a sequence or unit of another course pasted into a course URL; it redirects within the course instead (TEA-290)
+* Course tabs that do not fit the row collapse into the "More..." menu again on narrow screens (VERA-98)
 
 Added:
 ======
