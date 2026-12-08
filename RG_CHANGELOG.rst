@@ -9,9 +9,14 @@ and this project adheres to customized Semantic Versioning e.g.: `verawood-rg.1`
 [Unreleased]
 ************
 
+[release/verawood-rg.1] - 2026-12-08
+************************************
+
 Fixed:
 ======
 * Courseware no longer renders a sequence or unit of another course pasted into a course URL; it redirects within the course instead (TEA-290)
+* Position the grade bar tooltips on the Progress page correctly on the first render (VERA-74)
+* Keep the courseware search dialog within the viewport (CC-197)
 
 Added:
 ======
