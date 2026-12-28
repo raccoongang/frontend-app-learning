@@ -6,6 +6,11 @@ const messages = defineMessages({
     defaultMessage: 'Completed',
     description: 'shown as label for the assignments which learner has completed.',
   },
+  due: {
+    id: 'learning.dates.due',
+    defaultMessage: 'due',
+    description: 'Precedes the time an assignment is due, e.g. "due 11:59 PM EST"',
+  },
   dueNext: {
     id: 'learning.dates.badge.dueNext',
     defaultMessage: 'Due next',

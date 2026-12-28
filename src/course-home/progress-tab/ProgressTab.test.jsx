@@ -3,6 +3,7 @@ import { Factory } from 'rosie';
 import { getConfig, setConfig } from '@edx/frontend-platform';
 import { sendTrackEvent } from '@edx/frontend-platform/analytics';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
+import { IntlProvider } from '@edx/frontend-platform/i18n';
 import { breakpoints } from '@openedx/paragon';
 import MockAdapter from 'axios-mock-adapter';
 
@@ -798,6 +799,22 @@ describe('Progress Tab', () => {
       // The row is comprised of "{Assignment type} {footnote - optional} {weight} {grade} {weighted grade}"
       expect(screen.getByRole('row', { name: 'Homework 1 50% 100% 50%' })).toBeInTheDocument();
       expect(screen.getByRole('row', { name: 'Exam 50% 0% 0%' })).toBeInTheDocument();
+    });
+
+    it('translates the total label and its tooltip independently', async () => {
+      const translations = { [messages.weightedGradeSummary.id]: 'Translated total label' };
+      await executeThunk(thunks.fetchProgressTab(courseId), store.dispatch);
+      await act(async () => render(
+        <IntlProvider locale="en" messages={translations}><ProgressTab /></IntlProvider>,
+        { store },
+      ));
+
+      const label = screen.getByText('Translated total label');
+      fireEvent.mouseOver(label.querySelector('.pgn__icon'));
+
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(
+        /^Your raw weighted grade summary is \d+\.\d{2} and rounds to \d+\.$/,
+      );
     });
 
     it('renders override notice', async () => {
