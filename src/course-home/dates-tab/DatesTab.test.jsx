@@ -5,17 +5,19 @@ import { Factory } from 'rosie';
 import { getConfig, history } from '@edx/frontend-platform';
 import { sendTrackEvent } from '@edx/frontend-platform/analytics';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
+import { IntlProvider } from '@edx/frontend-platform/i18n';
 import { AppProvider } from '@edx/frontend-platform/react';
 import { waitForElementToBeRemoved } from '@testing-library/dom';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import DatesTab from './DatesTab';
+import messages from './messages';
 import { fetchDatesTab } from '../data';
 import { fireEvent, initializeMockApp, waitFor } from '../../setupTest';
 import initializeStore from '../../store';
 import { TabContainer } from '../../tab-page';
-import { appendBrowserTimezoneToUrl } from '../../utils';
+import { appendBrowserTimezoneToUrl, executeThunk } from '../../utils';
 import { UserMessagesProvider } from '../../generic/user-messages';
 
 initializeMockApp();
@@ -150,6 +152,23 @@ describe('DatesTab', () => {
         expect(screen.queryByText(tipText)).toBeNull(); // and it's gone again
       });
     });
+  });
+
+  it('translates the text before the due time', async () => {
+    axiosMock.onGet(courseMetadataUrl).reply(200, courseMetadata);
+    axiosMock.onGet(datesUrl).reply(200, datesTabData);
+    await executeThunk(fetchDatesTab(courseId), store.dispatch);
+
+    render(
+      <AppProvider store={store}>
+        <IntlProvider locale="en" messages={{ [messages.due.id]: 'translated due' }}>
+          <DatesTab />
+        </IntlProvider>
+      </AppProvider>,
+    );
+
+    const { items } = await getDay('Mon, May 4, 2020');
+    expect(items[0]).toHaveTextContent(/translated due\s*10:59 PM EDT/);
   });
 
   describe('Suggested schedule messaging', () => {
